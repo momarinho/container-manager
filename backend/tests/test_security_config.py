@@ -63,6 +63,22 @@ class SecurityConfigTests(unittest.TestCase):
         cfg = load_config()
         self.assertEqual(cfg.docker_socket_path, "tcp://docker-proxy:2375")
 
+    @patch.dict(
+        os.environ,
+        {
+            "JWT_SECRET": "0123456789abcdef0123456789abcdef",
+            "INITIAL_ADMIN_USERNAME": "superadmin",
+            "INITIAL_ADMIN_PASSWORD": "secret_password",
+            "METRICS_AGENT_URL": "http://custom-agent:9090/",
+        },
+        clear=False,
+    )
+    def test_initial_admin_and_metrics_config(self) -> None:
+        cfg = load_config()
+        self.assertEqual(cfg.initial_admin_username, "superadmin")
+        self.assertEqual(cfg.initial_admin_password, "secret_password")
+        self.assertEqual(cfg.metrics_agent_url, "http://custom-agent:9090")
+
 
 if __name__ == "__main__":
     unittest.main()

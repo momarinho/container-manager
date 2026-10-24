@@ -29,6 +29,7 @@ RUN apt-get update \
 
 COPY --from=builder /opt/venv /opt/venv
 COPY app ./app
+RUN chown -R appuser:appuser /app
 
 USER appuser
 

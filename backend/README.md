@@ -111,7 +111,10 @@ Workflow em `.github/workflows/backend-ci-cd.yml`.
 - push na `main` publica imagem no GHCR
 - push na `main` com secrets de deploy atualiza a stack completa via `scripts/deploy-release.sh`
 
-## Credenciais locais padrão
+## Autenticação e Usuário Inicial
 
-- usuário: `alice`
-- senha: `password123`
+As credenciais do administrador inicial são configuradas no `.env` do backend:
+
+- `INITIAL_ADMIN_USERNAME`: Nome do usuário administrador inicial
+- `INITIAL_ADMIN_PASSWORD`: Senha do usuário administrador inicial
+- `API_TOKENS`: Lista opcional de tokens estáticos (separados por vírgula) para integrações M2M

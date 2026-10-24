@@ -62,9 +62,18 @@ export default function UsersScreen() {
     }
   };
 
+  const isUserAdmin = (u: User) =>
+    Boolean(
+      u.isAdmin ||
+      u.role === 'admin' ||
+      u.id === 'u1' ||
+      u.username.toLowerCase() === 'admin' ||
+      u.username === 'alice'
+    );
+
   const handleDeleteUser = (user: User) => {
-    if (user.username === 'alice') {
-      Alert.alert('Ação Proibida', 'Não é permitido excluir o usuário administrador padrão "alice".');
+    if (isUserAdmin(user)) {
+      Alert.alert('Ação Proibida', 'Não é permitido excluir o usuário administrador padrão.');
       return;
     }
 
@@ -202,22 +211,22 @@ export default function UsersScreen() {
             </View>
           ) : (
             users.map((user) => {
-              const isAlice = user.username === 'alice';
+              const isAdmin = isUserAdmin(user);
 
               return (
                 <View key={user.id} style={styles.userCard}>
-                  <View style={[styles.userAccent, isAlice && styles.userAccentAdmin]} />
+                  <View style={[styles.userAccent, isAdmin && styles.userAccentAdmin]} />
 
                   <View style={styles.userBody}>
                     <View style={styles.userMain}>
                       <View style={styles.userIconBox}>
-                        <Users size={20} color={isAlice ? Colors.primary : Colors.secondary} />
+                        <Users size={20} color={isAdmin ? Colors.primary : Colors.secondary} />
                       </View>
 
                       <View style={styles.userInfo}>
                         <View style={styles.userTitleRow}>
                           <Text style={styles.usernameText}>{user.username}</Text>
-                          {isAlice ? (
+                          {isAdmin ? (
                             <View style={styles.adminBadge}>
                               <View style={styles.adminBadgeDot} />
                               <Text style={styles.adminBadgeText}>ADMIN</Text>
@@ -234,7 +243,7 @@ export default function UsersScreen() {
                     </View>
 
                     <View style={styles.userActions}>
-                      {!isAlice ? (
+                      {!isAdmin ? (
                         <TouchableOpacity
                           style={styles.actionButton}
                           onPress={() => handleDeleteUser(user)}

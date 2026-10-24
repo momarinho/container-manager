@@ -5,6 +5,7 @@ from typing import Any
 
 import httpx
 
+from app.config import config
 from app.utils.logger import logger
 
 
@@ -12,9 +13,7 @@ class MetricsClient:
     """Async HTTP client to consume real-time telemetry from the Go metrics agent."""
 
     def __init__(self, base_url: str | None = None) -> None:
-        self.base_url = (
-            base_url or os.getenv("METRICS_AGENT_URL") or "http://localhost:9090"
-        ).rstrip("/")
+        self.base_url = (base_url or config.metrics_agent_url).rstrip("/")
 
     async def get_container_metrics(self) -> list[dict[str, Any]]:
         """

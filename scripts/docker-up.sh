@@ -5,6 +5,11 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
+if [[ ! -f "backend/.env" && -f "backend/.env.example" ]]; then
+  echo "Criando backend/.env a partir de backend/.env.example..."
+  cp backend/.env.example backend/.env
+fi
+
 if [[ -f ".env" ]]; then
   set -a
   # shellcheck disable=SC1091
@@ -17,8 +22,15 @@ DEFAULT_FRONTEND_PORT="${FRONTEND_WEB_HOST_PORT:-8081}"
 
 port_is_in_use() {
   local port="$1"
-  local output=""
 
+  if command -v python3 >/dev/null 2>&1; then
+    if ! python3 -c "import socket; s = socket.socket(); s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1); s.bind(('0.0.0.0', $port)); s.close()" 2>/dev/null; then
+      return 0
+    fi
+    return 1
+  fi
+
+  local output=""
   if command -v ss >/dev/null 2>&1; then
     if output="$(ss -ltn 2>/dev/null)"; then
       printf '%s\n' "$output" | awk '{print $4}' | grep -E "(^|:)$port$" >/dev/null 2>&1

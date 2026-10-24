@@ -71,6 +71,9 @@ class AppConfig:
     tailscale_accept_routes: bool
     tailscale_advertise_tags: tuple[str, ...]
     database_path: str
+    initial_admin_username: str
+    initial_admin_password: str
+    metrics_agent_url: str
 
 
 def load_config() -> AppConfig:
@@ -91,7 +94,7 @@ def load_config() -> AppConfig:
         )
 
     docker_socket_path = (
-        os.getenv("DOCKER_HOST") or os.getenv("DOCKER_SOCKET_PATH") or "/var/run/docker.sock"
+            os.getenv("DOCKER_HOST") or os.getenv("DOCKER_SOCKET_PATH") or "/var/run/docker.sock"
     )
 
     return AppConfig(
@@ -132,6 +135,11 @@ def load_config() -> AppConfig:
         tailscale_accept_routes=_get_bool("TAILSCALE_ACCEPT_ROUTES", False),
         tailscale_advertise_tags=_get_csv("TAILSCALE_ADVERTISE_TAGS"),
         database_path=os.getenv("DATABASE_PATH", "database.db"),
+        initial_admin_username=os.getenv("INITIAL_ADMIN_USERNAME")
+        or os.getenv("INITIAL_ADMIN_USER")
+        or "alice",
+        initial_admin_password=os.getenv("INITIAL_ADMIN_PASSWORD", "password123"),
+        metrics_agent_url=os.getenv("METRICS_AGENT_URL", "http://localhost:9090").rstrip("/"),
     )
 
 

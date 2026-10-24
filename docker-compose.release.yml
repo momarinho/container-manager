@@ -44,6 +44,7 @@ services:
     restart: unless-stopped
     depends_on:
       - docker-proxy
+      - metrics-agent
     env_file:
       - ./backend/.env
     environment:
@@ -53,6 +54,7 @@ services:
       - LOG_FORMAT=${LOG_FORMAT:-json}
       - ENABLE_ACCESS_LOGS=${ENABLE_ACCESS_LOGS:-true}
       - DOCKER_HOST=tcp://docker-proxy:2375
+      - METRICS_AGENT_URL=http://metrics-agent:9090
     ports:
       - "${BACKEND_HOST_PORT:-3000}:3000"
     security_opt:
@@ -71,6 +73,17 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
+    networks:
+      - containermaster-net
+
+  metrics-agent:
+    image: ${METRICS_AGENT_IMAGE_NAME:-containermaster-metrics-agent}:${METRICS_AGENT_IMAGE_TAG:-latest}
+    container_name: containermaster-metrics-agent
+    restart: unless-stopped
+    environment:
+      - PORT=9090
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
     networks:
       - containermaster-net
 

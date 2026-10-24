@@ -195,8 +195,9 @@ class AuthService:
             return {"id": user_id, "username": username, "created_at": created_at}
 
     def delete_user(self, username: str) -> bool:
-        if username == "alice":
-            raise ValueError("Cannot delete default admin user 'alice'")
+        protected_users = {config.initial_admin_username, "alice"}
+        if username in protected_users:
+            raise ValueError(f"Cannot delete default admin user '{username}'")
 
         with db_manager.get_sync_session() as session:
             repo = SyncUserRepository(session)

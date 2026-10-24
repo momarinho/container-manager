@@ -31,15 +31,16 @@ services:
       context: ./backend
       dockerfile: Dockerfile
     container_name: containermaster-backend-dev
-    user: "0:0"
     depends_on:
       - docker-proxy
+      - metrics-agent
     env_file:
       - ./backend/.env
     environment:
       - NODE_ENV=development
       - PORT=3000
       - DOCKER_HOST=tcp://docker-proxy:2375
+      - METRICS_AGENT_URL=http://metrics-agent:9090
     command: uvicorn app.main:app --host 0.0.0.0 --port 3000 --reload
     ports:
       - "${BACKEND_HOST_PORT:-3000}:3000"

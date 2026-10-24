@@ -72,12 +72,11 @@ npm run android
 npm run ios
 ```
 
-## Login local
+## Autenticação Local
 
-- username: `alice`
-- password: `password123`
+As credenciais do usuário administrador inicial são definidas no `.env` do backend (`INITIAL_ADMIN_USERNAME` e `INITIAL_ADMIN_PASSWORD`).
 
-Se quiser autenticar por token, configure `API_TOKENS` no backend.
+Se desejar autenticar por token, configure `API_TOKENS` no backend.
 
 ## Arquitetura atual
 

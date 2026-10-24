@@ -82,14 +82,30 @@ async function cleanup() {
 }
 
 async function login() {
-  const response = await apiRequest("/api/auth/login", {
-    method: "POST",
-    body: {
-      username: "alice",
-      password: "password123",
-    },
-    includeAuth: false,
-  });
+  const username =
+    process.env.ADMIN_USERNAME ||
+    process.env.INITIAL_ADMIN_USERNAME ||
+    "admin";
+  const password =
+    process.env.ADMIN_PASSWORD ||
+    process.env.INITIAL_ADMIN_PASSWORD ||
+    "change_this_password_123";
+
+  let response;
+  try {
+    response = await apiRequest("/api/auth/login", {
+      method: "POST",
+      body: { username, password },
+      includeAuth: false,
+    });
+  } catch (err) {
+    // Fallback transitório para alice caso o banco local tenha sido semeado anteriormente
+    response = await apiRequest("/api/auth/login", {
+      method: "POST",
+      body: { username: "alice", password: "password123" },
+      includeAuth: false,
+    });
+  }
   const token = response?.data?.token;
   if (typeof token !== "string" || token.length === 0) {
     throw new Error("Login succeeded without token payload");

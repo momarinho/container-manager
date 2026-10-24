@@ -90,22 +90,22 @@ class DatabaseManager:
 
         with self.get_sync_session() as session:
             # Seed do usuário administrador 'alice' se tabela estiver vazia
+            admin_username = config.initial_admin_username
             existing_user = session.execute(
-                select(User).where(User.username == "alice")
+                select(User).where(User.username == admin_username)
             ).scalar_one_or_none()
 
             if existing_user is None:
-                logger.info("Seeding default user 'alice'")
+                logger.info("Seeding default user '%s'", admin_username)
                 user_id = "u1"
-                username = "alice"
-                password_hash = bcrypt.hashpw(b"password123", bcrypt.gensalt(rounds=10)).decode(
-                    "utf-8"
-                )
+                raw_password = config.initial_admin_password.encode("utf-8")
+                password_hash = bcrypt.hashpw(raw_password,
+                                              bcrypt.gensalt(rounds=10)).decode("utf-8")
                 created_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
                 alice = User(
                     id=user_id,
-                    username=username,
+                    username=admin_username,
                     password_hash=password_hash,
                     created_at=created_at,
                 )
