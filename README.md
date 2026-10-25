@@ -110,15 +110,17 @@ O ContainerMaster implementa **defesa em profundidade**:
 
 ## Demonstração Visual
 
-> Veja o guia completo em [`assets/screenshots/README.md`](./assets/screenshots/README.md) para detalhes de cada fluxo e capturas da interface.
-
-| Dashboard & Telemetria | Terminal Interativo (WebSocket) |
+| Dashboard & Telemetria em Tempo Real | Visão Mobile (App / Expo) |
 | :---: | :---: |
-| *(Adicione a captura do dashboard aqui)* | *(Adicione o GIF do terminal web aqui)* |
+| ![Dashboard](./assets/screenshots/02-dashboard.png) | ![Mobile](./assets/screenshots/02-dashboard-mobile.png) |
 
-| Streaming de Logs ao Vivo | Controle de Túnel Tailscale |
+| Operação & Gestão de Containers | Terminal Interativo (WebSocket PTY) |
 | :---: | :---: |
-| *(Adicione o streaming de logs aqui)* | *(Adicione o painel do Tailscale aqui)* |
+| ![Containers](./assets/screenshots/03-containers-list.png) | ![Terminal](./assets/screenshots/04-terminal.png) |
+
+| Túnel Seguro Remoto (Tailscale) | Trilha de Auditoria & Segurança |
+| :---: | :---: |
+| ![Tailscale](./assets/screenshots/05-tailscale-tunnel.png) | ![Auditoria](./assets/screenshots/06-audit-logs.png) |
 
 ---
 
