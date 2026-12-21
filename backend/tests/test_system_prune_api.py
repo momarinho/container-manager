@@ -85,12 +85,8 @@ class SystemPruneApiTests(unittest.TestCase):
         service.prune_images = Mock(
             return_value={"imagesDeleted": [{"Untagged": "img1"}], "spaceReclaimed": 200}
         )
-        service.prune_volumes = Mock(
-            return_value={"volumesDeleted": ["v1"], "spaceReclaimed": 300}
-        )
-        service.prune_networks = Mock(
-            return_value={"networksDeleted": ["net1"]}
-        )
+        service.prune_volumes = Mock(return_value={"volumesDeleted": ["v1"], "spaceReclaimed": 300})
+        service.prune_networks = Mock(return_value={"networksDeleted": ["net1"]})
 
         res = service.prune_system(containers=True, images=False, volumes=True, networks=False)
         self.assertEqual(res["containersDeleted"], ["c1"])

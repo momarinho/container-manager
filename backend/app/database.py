@@ -99,8 +99,9 @@ class DatabaseManager:
                 logger.info("Seeding default user '%s'", admin_username)
                 user_id = "u1"
                 raw_password = config.initial_admin_password.encode("utf-8")
-                password_hash = bcrypt.hashpw(raw_password,
-                                              bcrypt.gensalt(rounds=10)).decode("utf-8")
+                password_hash = bcrypt.hashpw(raw_password, bcrypt.gensalt(rounds=10)).decode(
+                    "utf-8"
+                )
                 created_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
                 alice = User(

@@ -94,7 +94,7 @@ def load_config() -> AppConfig:
         )
 
     docker_socket_path = (
-            os.getenv("DOCKER_HOST") or os.getenv("DOCKER_SOCKET_PATH") or "/var/run/docker.sock"
+        os.getenv("DOCKER_HOST") or os.getenv("DOCKER_SOCKET_PATH") or "/var/run/docker.sock"
     )
 
     return AppConfig(

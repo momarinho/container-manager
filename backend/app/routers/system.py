@@ -57,4 +57,3 @@ async def prune_system(
     except Exception:
         logger.exception("Failed to prune system resources")
         return error_response(500, "SYSTEM_PRUNE_FAILED", "Failed to prune system resources")
-
